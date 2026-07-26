@@ -39,7 +39,7 @@ export default class FinishPhase{
       <canvas class="result-preview" width="360" height="270" aria-label="完成したこけし"></canvas>
       <div class="stars" aria-label="${stars} / 5">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>
       <p><strong>${commentFor(this.game)}</strong></p>
-      <p class="fact">本物のこけしは、頭と胴を別々に挽いてから合わせます。</p>
+      <p class="fact">削り方や模様の組み合わせで、同じ系統でも表情が変わります。</p>
       <p class="tags">#こけしメーカー #${title}</p>
       <div class="result-actions"><button class="ghost" data-action="again">もう一度</button><button class="secondary" data-action="share">画像を共有</button></div>
     </div>`;

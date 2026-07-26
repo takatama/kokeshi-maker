@@ -19,7 +19,7 @@ export function buildShareCanvas(game){
 
   ctx.fillStyle='#4E7A4A';ctx.font='700 28px "Zen Kaku Gothic New"';
   ctx.fillText(`#こけしメーカー #${game.creative?'創作こけし':game.style.name}`,540,1155);
-  ctx.fillStyle='#5C4733';ctx.font='24px "Zen Kaku Gothic New"';ctx.fillText('本物のこけしは、頭と胴を別々に挽いてから合わせます。',540,1205);
+  ctx.fillStyle='#5C4733';ctx.font='24px "Zen Kaku Gothic New"';ctx.fillText('削り方や模様の組み合わせで、同じ系統でも表情が変わります。',540,1205);
   return c;
 }
 

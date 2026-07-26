@@ -19,7 +19,7 @@ const game={
   targetProfile:null,profile:null,overcut:null,bands:[],
   parts:{eyes:null,nose:null,hair:null,body:null},
   scores:{shape:0,line:0,style:0},creative:false,
-  settings:{haptics:true,sound:false,chiselRadius:6,cutStrength:.2},
+  settings:{haptics:true,sound:false,chiselRadius:6},
 };
 
 let current=null,currentName='title',last=performance.now();
@@ -60,7 +60,7 @@ function showTitle(){
   screen.innerHTML=`<div class="panel">
     <div class="hero-mark">木</div>
     <h1>こけしメーカー</h1>
-    <p>白木を削って、線を入れ、顔を選び、最後に蝋で艶を出します。1プレイ約60〜90秒。</p>
+    <p>頭と胴体を削り、色の線と顔を入れ、最後に蝋で艶を出します。自分のペースで作れます。</p>
     <button class="primary" id="startBtn">こけしを作る</button>
   </div>`;
   document.querySelector('#startBtn').onclick=()=>{ping(420);go('styleSelect')};

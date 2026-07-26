@@ -165,6 +165,7 @@ button:disabled{opacity:.38;cursor:default}
 .result-card .tags{font-size:12px;color:var(--roku)}
 .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .result-actions button{margin:0}
+.result-card .ghost{color:var(--sumi);background:rgba(92,71,51,.08);border-color:rgba(92,71,51,.15)}
 
 .toast{
   position:absolute;z-index:20;left:50%;top:76px;transform:translate(-50%,-12px);
