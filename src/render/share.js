@@ -10,7 +10,7 @@ export function buildShareCanvas(game){
   ctx.font='64px "Zen Antique", serif';ctx.fillText(game.creative?'創作こけし':game.style.name,540,165);
   ctx.font='700 30px "Zen Kaku Gothic New", sans-serif';ctx.fillText(game.style.origin,540,215);
 
-  drawKokeshi(ctx,game.profile,{cx:540,cy:600,length:620,maxRadius:150,orientation:'vertical',bands:game.bands,parts:game.parts,glossProgress:1,jointAt:.26});
+  drawKokeshi(ctx,game.profile,{cx:540,cy:580,length:700,maxRadius:122,orientation:'vertical',bands:game.bands,parts:game.parts,glossProgress:1,jointAt:.26});
 
   const score=(game.scores.shape+game.scores.line+game.scores.style)/3;
   const stars=Math.max(1,Math.round(score*5));

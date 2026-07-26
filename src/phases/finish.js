@@ -46,7 +46,7 @@ export default class FinishPhase{
     const preview=this.screen.querySelector('.result-preview');
     const pc=preview.getContext('2d');
     pc.clearRect(0,0,preview.width,preview.height);
-    drawKokeshi(pc,this.game.profile,{cx:180,cy:135,length:250,maxRadius:45,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:1,jointAt:.26});
+    drawKokeshi(pc,this.game.profile,{cx:180,cy:135,length:260,maxRadius:43,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:1,jointAt:.26});
     this.screen.querySelector('[data-action="again"]').onclick=()=>this.next('styleSelect');
     this.screen.querySelector('[data-action="share"]').onclick=async()=>{
       try{const mode=await shareResult(this.game);this.toast(mode==='shared'?'共有シートを開きました':'PNGを保存しました');}
