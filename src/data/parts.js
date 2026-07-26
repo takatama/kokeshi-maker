@@ -6,6 +6,8 @@ export const PARTS = {
     { id:'eyes-maru', label:'丸目', affinity:'free', kind:'maru' },
     { id:'eyes-fushi', label:'伏し目', affinity:'naruko', kind:'fushi' },
     { id:'eyes-smile', label:'笑い目', affinity:'free', kind:'smile' },
+    { id:'eyes-shojo', label:'少女漫画', affinity:'free', kind:'shojo' },
+    { id:'eyes-gekiga', label:'劇画', affinity:'free', kind:'gekiga' },
   ],
   nose: [
     { id:'nose-ware', label:'割れ鼻＋小口', affinity:'naruko', kind:'ware' },
@@ -19,6 +21,7 @@ export const PARTS = {
     { id:'hair-yajiro', label:'ベレー帽風', affinity:'yajiro', kind:'yajiro' },
     { id:'hair-none', label:'なし', affinity:'free', kind:'none' },
     { id:'hair-butterfly', label:'蝶々', affinity:'free', kind:'butterfly' },
+    { id:'hair-okappa', label:'おかっぱ', affinity:'free', kind:'okappa' },
   ],
   body: [
     { id:'body-kiku', label:'菊', affinity:'naruko', kind:'kiku' },
@@ -33,7 +36,7 @@ export const PARTS = {
 export const TAB_LABELS = {
   eyes: '目',
   nose: '鼻と口',
-  hair: '髪飾り',
+  hair: '髪・飾り',
   body: '胴模様',
 };
 
