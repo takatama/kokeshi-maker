@@ -12,13 +12,13 @@ export default class PaintPhase{
     this.renderControls();
   }
   renderControls(){
-    const tabs=Object.keys(TAB_LABELS).map(k=>`<button class="tab ${k===this.tab?'active':''}" data-tab="${k}">${TAB_LABELS[k]}</button>`).join('');
+    const tabs=Object.keys(TAB_LABELS).map(k=>`<button class="tab ${k===this.tab?'active':''}" data-tab="${k}" aria-pressed="${k===this.tab}">${TAB_LABELS[k]}</button>`).join('');
     const options=PARTS[this.tab].map(p=>`<option value="${p.id}" ${this.game.parts[this.tab]===p.id?'selected':''}>${p.label}</option>`).join('');
     const selectedIndex=PARTS[this.tab].findIndex(p=>p.id===this.game.parts[this.tab]);
     this.controls.innerHTML=`
       <div class="instruction">項目を切り替えて、顔や模様を選びましょう。</div>
       <div class="paint-picker">
-        <div class="tabs" role="tablist" aria-label="絵付けする項目">${tabs}</div>
+        <div class="tabs" role="group" aria-label="絵付けする項目">${tabs}</div>
         <div class="part-select-row">
           <button class="part-step" data-step="-1" aria-label="前の${TAB_LABELS[this.tab]}">‹</button>
           <label class="part-select-wrap"><span>${TAB_LABELS[this.tab]}の種類</span><select class="part-select" aria-label="${TAB_LABELS[this.tab]}の種類">${options}</select></label>
