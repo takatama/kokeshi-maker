@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#5C4733" />
+  <title>こけしメーカー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app" aria-label="こけし作りミニゲーム">
+    <canvas id="gameCanvas" aria-label="こけし作りキャンバス"></canvas>
+
+    <div id="topbar" class="topbar">
+      <div>
+        <span class="eyebrow">工人の作業場</span>
+        <strong id="phaseLabel">こけしメーカー</strong>
+      </div>
+      <div class="top-actions">
+        <label class="tiny-toggle"><input id="hapticsToggle" type="checkbox" checked> 振動</label>
+        <label class="tiny-toggle"><input id="soundToggle" type="checkbox"> 音</label>
+      </div>
+    </div>
+
+    <section id="screen" class="screen"></section>
+    <section id="controls" class="controls" aria-live="polite"></section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

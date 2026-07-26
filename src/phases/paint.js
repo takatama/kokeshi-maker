@@ -1,0 +1,40 @@
+import { drawKokeshi } from '../render/kokeshi.js';
+import { PARTS, TAB_LABELS, getPart } from '../data/parts.js';
+import { ping } from '../audio.js';
+
+export default class PaintPhase{
+  constructor(env){Object.assign(this,env)}
+  enter(game){
+    this.game=game;this.tab='eyes';
+    if(!game.parts.eyes){
+      game.parts={eyes:PARTS.eyes[0].id,nose:PARTS.nose[0].id,hair:PARTS.hair[0].id,body:PARTS.body[0].id};
+    }
+    this.renderControls();
+  }
+  renderControls(){
+    const tabs=Object.keys(TAB_LABELS).map(k=>`<button class="tab ${k===this.tab?'active':''}" data-tab="${k}">${TAB_LABELS[k]}</button>`).join('');
+    const parts=PARTS[this.tab].map(p=>`<button class="part ${this.game.parts[this.tab]===p.id?'active':''}" data-part="${p.id}">${p.label}</button>`).join('');
+    this.controls.innerHTML=`
+      <div class="instruction">顔や模様を選ぶと、表情が出ます。</div>
+      <div class="tabs">${tabs}</div><div class="part-grid">${parts}</div>
+      <div class="control-row" style="margin-top:8px"><button class="secondary" data-action="finish">仕上げる</button></div>`;
+    this.controls.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tab;this.renderControls();});
+    this.controls.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{this.game.parts[this.tab]=b.dataset.part;ping(440,.04,.018);this.renderControls();});
+    this.controls.querySelector('[data-action="finish"]').onclick=()=>this.next('finish');
+  }
+  update(){}
+  render(ctx){
+    const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
+    ctx.clearRect(0,0,w,h);ctx.fillStyle='#5C4733';ctx.fillRect(0,0,w,h);
+    const length=Math.min(h*.64,430),maxRadius=Math.min(w*.155,78),cx=w/2,cy=h*.42;
+    drawKokeshi(ctx,this.game.profile,{cx,cy,length,maxRadius,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,jointAt:.26});
+  }
+  handlePointer(){}
+  exit(){
+    let matches=0;
+    for(const category of ['eyes','nose','hair','body']) if(getPart(category,this.game.parts[category]).affinity===this.game.styleId) matches++;
+    this.game.scores.style=matches/4;
+    this.game.creative=this.game.scores.style<.5;
+    return {style:this.game.scores.style};
+  }
+}
