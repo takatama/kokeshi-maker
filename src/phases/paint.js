@@ -13,15 +13,30 @@ export default class PaintPhase{
   }
   renderControls(){
     const tabs=Object.keys(TAB_LABELS).map(k=>`<button class="tab ${k===this.tab?'active':''}" data-tab="${k}">${TAB_LABELS[k]}</button>`).join('');
-    const parts=PARTS[this.tab].map(p=>`<button class="part ${this.game.parts[this.tab]===p.id?'active':''}" data-part="${p.id}">${p.label}</button>`).join('');
+    const options=PARTS[this.tab].map(p=>`<option value="${p.id}" ${this.game.parts[this.tab]===p.id?'selected':''}>${p.label}</option>`).join('');
+    const selectedIndex=PARTS[this.tab].findIndex(p=>p.id===this.game.parts[this.tab]);
     this.controls.innerHTML=`
-      <div class="instruction">顔や模様を選ぶと、表情が出ます。</div>
-      <div class="tabs">${tabs}</div><div class="part-grid">${parts}</div>
+      <div class="instruction">項目を切り替えて、顔や模様を選びましょう。</div>
+      <div class="paint-picker">
+        <div class="tabs" role="tablist" aria-label="絵付けする項目">${tabs}</div>
+        <div class="part-select-row">
+          <button class="part-step" data-step="-1" aria-label="前の${TAB_LABELS[this.tab]}">‹</button>
+          <label class="part-select-wrap"><span>${TAB_LABELS[this.tab]}の種類</span><select class="part-select" aria-label="${TAB_LABELS[this.tab]}の種類">${options}</select></label>
+          <button class="part-step" data-step="1" aria-label="次の${TAB_LABELS[this.tab]}">›</button>
+        </div>
+        <div class="choice-count" aria-hidden="true">${selectedIndex+1} / ${PARTS[this.tab].length}</div>
+      </div>
       <div class="control-row" style="margin-top:8px"><button class="secondary" data-action="finish">仕上げる</button></div>`;
     this.controls.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tab;this.renderControls();});
-    this.controls.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{this.game.parts[this.tab]=b.dataset.part;ping(440,.04,.018);this.renderControls();});
+    const select=this.controls.querySelector('.part-select');
+    select.onchange=()=>this.selectPart(select.value);
+    this.controls.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+      const choices=PARTS[this.tab],current=choices.findIndex(p=>p.id===this.game.parts[this.tab]);
+      this.selectPart(choices[(current+Number(b.dataset.step)+choices.length)%choices.length].id);
+    });
     this.controls.querySelector('[data-action="finish"]').onclick=()=>this.next('finish');
   }
+  selectPart(id){this.game.parts[this.tab]=id;ping(440,.04,.018);this.renderControls();}
   update(){}
   render(ctx){
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
