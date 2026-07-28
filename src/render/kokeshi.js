@@ -143,9 +143,48 @@ function drawHair(ctx, part, h) {
   } else if(part.kind==='butterfly'){
     ctx.fillStyle='#C7302B';ctx.beginPath();ctx.ellipse(h.cx+h.r*.52,h.cy-h.r*.48,h.r*.12,h.r*.08,-.5,0,Math.PI*2);ctx.ellipse(h.cx+h.r*.67,h.cy-h.r*.5,h.r*.12,h.r*.08,.5,0,Math.PI*2);ctx.fill();
   } else {
-    ctx.beginPath();ctx.moveTo(h.cx-h.r*.48,h.cy-h.r*.46);ctx.quadraticCurveTo(h.cx,h.cy-h.r*.12,h.cx+h.r*.48,h.cy-h.r*.46);ctx.stroke();
-    ctx.fillStyle='#C7302B';ctx.beginPath();ctx.arc(h.cx+h.r*.48,h.cy-h.r*.43,h.r*.065,0,Math.PI*2);ctx.fill();
+    // 鳴子こけしらしい、額の前髪とこめかみから下がる「鬢」を一組で描く。
+    ctx.fillStyle='#2B2724';
+    ctx.beginPath();
+    ctx.moveTo(h.cx-h.r*.46,h.cy-h.r*.47);
+    ctx.quadraticCurveTo(h.cx-h.r*.24,h.cy-h.r*.72,h.cx,h.cy-h.r*.62);
+    ctx.quadraticCurveTo(h.cx+h.r*.24,h.cy-h.r*.72,h.cx+h.r*.46,h.cy-h.r*.47);
+    ctx.lineTo(h.cx+h.r*.24,h.cy-h.r*.28);
+    ctx.lineTo(h.cx+h.r*.10,h.cy-h.r*.40);
+    ctx.lineTo(h.cx,h.cy-h.r*.24);
+    ctx.lineTo(h.cx-h.r*.12,h.cy-h.r*.41);
+    ctx.lineTo(h.cx-h.r*.25,h.cy-h.r*.27);
+    ctx.closePath();ctx.fill();
+    for(const side of [-1,1]){
+      const x=h.cx+side*h.r*.67;
+      ctx.beginPath();
+      ctx.moveTo(x-side*h.r*.08,h.cy-h.r*.30);
+      ctx.quadraticCurveTo(x+side*h.r*.01,h.cy+h.r*.04,x-side*h.r*.01,h.cy+h.r*.38);
+      ctx.lineTo(x-side*h.r*.10,h.cy+h.r*.27);
+      ctx.lineTo(x-side*h.r*.17,h.cy+h.r*.40);
+      ctx.lineTo(x-side*h.r*.20,h.cy-h.r*.25);
+      ctx.closePath();ctx.fill();
+      ctx.fillStyle='#C7302B';
+      ctx.beginPath();ctx.ellipse(x-side*h.r*.02,h.cy-h.r*.39,h.r*.12,h.r*.045,-side*.35,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(x-side*h.r*.01,h.cy-h.r*.50,h.r*.09,h.r*.04,-side*.25,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#2B2724';
+    }
   }
+}
+
+export function drawPartPreview(ctx, category, part, width, height) {
+  ctx.clearRect(0,0,width,height);
+  const h={cx:width/2,cy:height*.48,r:Math.min(width*.48,height*.49)};
+  ctx.save();
+  if(part.kind==='none'){
+    ctx.strokeStyle='rgba(43,39,36,.38)';ctx.lineWidth=2;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(width*.32,height*.72);ctx.lineTo(width*.68,height*.28);ctx.stroke();
+  }
+  else if(category==='eyes') drawEyes(ctx,part,h);
+  else if(category==='nose') drawNose(ctx,part,{...h,cy:height*.18});
+  else if(category==='hair') drawHair(ctx,part,h);
+  else drawBody(ctx,part,width/2,height*.05,height*.72,Math.min(width*.45,height*.42));
+  ctx.restore();
 }
 
 function flower(ctx,x,y,r,petals,color='#C7302B',inner='#4E7A4A'){

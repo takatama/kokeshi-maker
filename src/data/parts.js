@@ -16,7 +16,7 @@ export const PARTS = {
     { id:'nose-ochobo', label:'おちょぼ口', affinity:'free', kind:'ochobo' },
   ],
   hair: [
-    { id:'hair-naruko', label:'前髪＋赤飾り', affinity:'naruko', kind:'naruko' },
+    { id:'hair-naruko', label:'前髪と鬢（びん）', affinity:'naruko', kind:'naruko' },
     { id:'hair-togatta', label:'放射状手絡', affinity:'togatta', kind:'togatta' },
     { id:'hair-yajiro', label:'ベレー帽風', affinity:'yajiro', kind:'yajiro' },
     { id:'hair-none', label:'なし', affinity:'free', kind:'none' },
