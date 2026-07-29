@@ -1,14 +1,14 @@
 export const PARTS = {
   eyes: [
+    { id:'eyes-hitomi', label:'線と瞳', affinity:'free', kind:'hitomi' },
+    { id:'eyes-hitomi-large', label:'線と大きな瞳', affinity:'free', kind:'hitomi-large' },
     { id:'eyes-hitoe', label:'一重', affinity:'naruko', kind:'hitoe' },
     { id:'eyes-futae', label:'二重', affinity:'togatta', kind:'futae' },
     { id:'eyes-kirenaga', label:'切れ長', affinity:'yajiro', kind:'kirenaga' },
     { id:'eyes-maru', label:'丸目', affinity:'free', kind:'maru' },
     { id:'eyes-fushi', label:'伏し目', affinity:'naruko', kind:'fushi' },
     { id:'eyes-smile', label:'笑い目', affinity:'free', kind:'smile' },
-    { id:'eyes-hitomi', label:'一重＋瞳', affinity:'free', kind:'hitomi' },
     { id:'eyes-straight', label:'横一文字', affinity:'free', kind:'straight' },
-    { id:'eyes-shojo', label:'少女漫画・星', affinity:'free', kind:'shojo' },
     { id:'eyes-shojo-double', label:'少女漫画・ダブル', affinity:'free', kind:'shojo-double' },
     { id:'eyes-shojo-tear', label:'少女漫画・うるうる', affinity:'free', kind:'shojo-tear' },
   ],
@@ -16,6 +16,7 @@ export const PARTS = {
     { id:'nose-ware', label:'割れ鼻＋小口', affinity:'naruko', kind:'ware' },
     { id:'nose-dot', label:'点鼻', affinity:'togatta', kind:'dot' },
     { id:'nose-he', label:'への字', affinity:'yajiro', kind:'he' },
+    { id:'nose-u', label:'U字', affinity:'free', kind:'u' },
     { id:'nose-ochobo', label:'おちょぼ口', affinity:'free', kind:'ochobo' },
   ],
   hair: [

@@ -33,13 +33,10 @@ export default class FinishPhase{
     }
   }
   showCard(){
-    const avg=(this.game.scores.shape+this.game.scores.line+this.game.scores.style)/3;
-    const stars=Math.max(1,Math.round(avg*5));
     const title=this.game.creative?'創作こけし':this.game.style.name;
     this.screen.innerHTML=`<div class="result-card">
       <h2>${title}</h2>
       <canvas class="result-preview" width="360" height="270" aria-label="完成したこけし"></canvas>
-      <div class="stars" aria-label="${stars} / 5">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>
       <p><strong>${commentFor(this.game)}</strong></p>
       <p class="fact">削り方や模様の組み合わせで、同じ系統でも表情が変わります。</p>
       <p class="tags">#こけしメーカー #${title}</p>

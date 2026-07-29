@@ -187,7 +187,6 @@ button{touch-action:manipulation}
 }
 button:disabled{opacity:.38;cursor:default}
 
-.result-card .stars{font-size:25px;letter-spacing:.06em;color:var(--beni);margin:6px 0}
 .result-card p{color:var(--sumi);margin:8px 0;line-height:1.55}
 .result-card .fact{font-size:12px;padding:9px 10px;border-radius:12px;background:rgba(92,71,51,.1)}
 .result-card .tags{font-size:12px;color:var(--roku)}

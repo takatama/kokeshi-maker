@@ -14,9 +14,6 @@ export function buildShareCanvas(game){
   const layout=verticalKokeshiLayout(c.width,c.height,{cx:540,cy:580,maxLength:700,widthRatio:.115,heightRatio:.52});
   drawKokeshi(ctx,game.profile,{...layout,orientation:'vertical',bands:game.bands,parts:game.parts,glossProgress:1,jointAt:KOKESHI_GEOMETRY.jointAt});
 
-  const score=(game.scores.shape+game.scores.line+game.scores.style)/3;
-  const stars=Math.max(1,Math.round(score*5));
-  ctx.fillStyle='#C7302B';ctx.font='700 50px "Zen Kaku Gothic New"';ctx.fillText(`らしさ ${'★'.repeat(stars)}${'☆'.repeat(5-stars)}`,540,980);
   ctx.fillStyle='#2B2724';ctx.font='700 31px "Zen Kaku Gothic New"';ctx.fillText(commentFor(game),540,1040);
 
   ctx.fillStyle='#4E7A4A';ctx.font='700 28px "Zen Kaku Gothic New"';
