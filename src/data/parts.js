@@ -47,3 +47,7 @@ export const TAB_LABELS = {
 export function getPart(category, id) {
   return PARTS[category].find(p => p.id === id) || PARTS[category][0];
 }
+
+export function getStyleDefaultPart(category, styleId) {
+  return PARTS[category].find(p => p.affinity === styleId) || PARTS[category][0];
+}

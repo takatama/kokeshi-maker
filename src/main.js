@@ -1,4 +1,5 @@
 import { STYLES, getStyle, expandProfile } from './data/styles.js';
+import { PARTS, getStyleDefaultPart } from './data/parts.js';
 import CarvePhase from './phases/carve.js';
 import LinePhase from './phases/line.js';
 import PaintPhase from './phases/paint.js';
@@ -41,7 +42,12 @@ const phases={
 
 function resetRun(styleId){
   game.styleId=styleId;game.style=getStyle(styleId);game.targetProfile=expandProfile(game.style.profile);
-  game.profile=null;game.overcut=null;game.bands=[];game.parts={eyes:null,nose:null,hair:null,body:null};
+  game.profile=null;game.overcut=null;game.bands=[];game.parts={
+    eyes:getStyleDefaultPart('eyes',styleId).id,
+    nose:getStyleDefaultPart('nose',styleId).id,
+    hair:getStyleDefaultPart('hair',styleId).id,
+    body:PARTS.body[0].id,
+  };
   game.scores={shape:0,line:0,style:0};game.creative=false;
 }
 
