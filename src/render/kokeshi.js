@@ -139,25 +139,27 @@ function drawHair(ctx, part, h) {
     ctx.fillStyle='#C7302B';ctx.beginPath();ctx.ellipse(h.cx+h.r*.52,h.cy-h.r*.48,h.r*.12,h.r*.08,-.5,0,Math.PI*2);ctx.ellipse(h.cx+h.r*.67,h.cy-h.r*.5,h.r*.12,h.r*.08,.5,0,Math.PI*2);ctx.fill();
   } else {
     // 鳴子こけしらしい、額の前髪とこめかみから下がる「鬢」を一組で描く。
+    const bangOuter=h.r*.60;
+    const templeOffset=h.r*.78;
     ctx.fillStyle='#2B2724';
     ctx.beginPath();
-    ctx.moveTo(h.cx-h.r*.46,h.cy-h.r*.47);
-    ctx.quadraticCurveTo(h.cx-h.r*.24,h.cy-h.r*.72,h.cx,h.cy-h.r*.62);
-    ctx.quadraticCurveTo(h.cx+h.r*.24,h.cy-h.r*.72,h.cx+h.r*.46,h.cy-h.r*.47);
-    ctx.lineTo(h.cx+h.r*.24,h.cy-h.r*.28);
-    ctx.lineTo(h.cx+h.r*.10,h.cy-h.r*.40);
+    ctx.moveTo(h.cx-bangOuter,h.cy-h.r*.44);
+    ctx.quadraticCurveTo(h.cx-h.r*.30,h.cy-h.r*.72,h.cx,h.cy-h.r*.62);
+    ctx.quadraticCurveTo(h.cx+h.r*.30,h.cy-h.r*.72,h.cx+bangOuter,h.cy-h.r*.44);
+    ctx.lineTo(h.cx+h.r*.34,h.cy-h.r*.25);
+    ctx.lineTo(h.cx+h.r*.12,h.cy-h.r*.40);
     ctx.lineTo(h.cx,h.cy-h.r*.24);
     ctx.lineTo(h.cx-h.r*.12,h.cy-h.r*.41);
-    ctx.lineTo(h.cx-h.r*.25,h.cy-h.r*.27);
+    ctx.lineTo(h.cx-h.r*.35,h.cy-h.r*.24);
     ctx.closePath();ctx.fill();
     for(const side of [-1,1]){
-      const x=h.cx+side*h.r*.67;
+      const x=h.cx+side*templeOffset;
       ctx.beginPath();
-      ctx.moveTo(x-side*h.r*.08,h.cy-h.r*.30);
-      ctx.quadraticCurveTo(x+side*h.r*.01,h.cy+h.r*.04,x-side*h.r*.01,h.cy+h.r*.38);
-      ctx.lineTo(x-side*h.r*.10,h.cy+h.r*.27);
-      ctx.lineTo(x-side*h.r*.17,h.cy+h.r*.40);
-      ctx.lineTo(x-side*h.r*.20,h.cy-h.r*.25);
+      ctx.moveTo(x-side*h.r*.10,h.cy-h.r*.30);
+      ctx.quadraticCurveTo(x+side*h.r*.02,h.cy+h.r*.04,x,h.cy+h.r*.40);
+      ctx.lineTo(x-side*h.r*.10,h.cy+h.r*.29);
+      ctx.lineTo(x-side*h.r*.18,h.cy+h.r*.42);
+      ctx.lineTo(x-side*h.r*.22,h.cy-h.r*.24);
       ctx.closePath();ctx.fill();
       ctx.fillStyle='#C7302B';
       ctx.beginPath();ctx.ellipse(x-side*h.r*.02,h.cy-h.r*.39,h.r*.12,h.r*.045,-side*.35,0,Math.PI*2);ctx.fill();
