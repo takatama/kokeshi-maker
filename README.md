@@ -24,6 +24,18 @@ python3 -m http.server 8000
 
 効果音は既定オフ、振動は既定オンです。`prefers-reduced-motion: reduce` に対応しています。
 
+## Cloudflare Pages へのデプロイ
+
+このリポジトリはビルド不要の静的サイトです。Cloudflare にログイン済みの環境で、次のコマンドを実行します。
+
+```bash
+npx wrangler pages deploy . --project-name kokeshi-maker
+```
+
+`wrangler.toml` の `pages_build_output_dir` もリポジトリのルートを指定しています。Cloudflare の Git 連携を使う場合は、ビルドコマンドを空欄、ビルド出力ディレクトリを `.` に設定してください。
+
+Pages へのデプロイでは、既存の Workers は自動削除されません。不要になった Worker は、利用中のルートやカスタムドメインがないことを確認してから Cloudflare ダッシュボードまたは Wrangler で別途削除してください。
+
 ## ライセンス
 
 [MIT License](./LICENSE)
