@@ -147,6 +147,7 @@ button{touch-action:manipulation}
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
   max-height:126px;overflow-y:auto;padding:1px;scrollbar-width:thin
 }
+.part-icon-grid.eyes{grid-template-columns:repeat(6,minmax(0,1fr))}
 .part-icon{
   display:grid;place-items:center;min-width:0;height:58px;padding:2px;
   border:1px solid rgba(255,255,255,.14);border-radius:12px;

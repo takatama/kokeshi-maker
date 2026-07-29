@@ -19,7 +19,7 @@ export default class PaintPhase{
       <div class="instruction">項目を切り替えて、顔や模様を選びましょう。</div>
       <div class="paint-picker">
         <div class="tabs" role="group" aria-label="絵付けする項目">${tabs}</div>
-        <div class="part-icon-grid" role="group" aria-label="${TAB_LABELS[this.tab]}の種類">${options}</div>
+        <div class="part-icon-grid ${this.tab}" role="group" aria-label="${TAB_LABELS[this.tab]}の種類">${options}</div>
       </div>
       <div class="control-row" style="margin-top:8px"><button class="secondary" data-action="finish">仕上げる</button></div>`;
     this.controls.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tab;this.renderControls();});
