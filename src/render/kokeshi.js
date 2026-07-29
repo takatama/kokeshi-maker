@@ -120,11 +120,17 @@ function drawNose(ctx, part, h) {
   ctx.strokeStyle='#2B2724';ctx.fillStyle='#C7302B';ctx.lineCap='round';ctx.lineWidth=Math.max(1.4,h.r*.03);
   if(part.kind==='dot'){ctx.fillStyle='#2B2724';ctx.beginPath();ctx.arc(x,y-h.r*.02,h.r*.025,0,Math.PI*2);ctx.fill();}
   else if(part.kind==='he'){ctx.beginPath();ctx.moveTo(x-h.r*.07,y);ctx.lineTo(x,y-h.r*.06);ctx.lineTo(x+h.r*.07,y);ctx.stroke();}
-  else if(part.kind==='u'){ctx.beginPath();ctx.arc(x,y-h.r*.065,h.r*.065,0,Math.PI);ctx.stroke();}
+  else if(part.kind==='u' || part.kind==='u-epsilon'){ctx.beginPath();ctx.arc(x,y-h.r*.065,h.r*.065,0,Math.PI);ctx.stroke();}
   else {ctx.beginPath();ctx.moveTo(x,y-h.r*.08);ctx.lineTo(x-h.r*.045,y+h.r*.02);ctx.moveTo(x,y-h.r*.08);ctx.lineTo(x+h.r*.045,y+h.r*.02);ctx.stroke();}
   ctx.strokeStyle='#C7302B';
   ctx.beginPath();
   if(part.kind==='ochobo') ctx.arc(x,y+h.r*.18,h.r*.05,0,Math.PI*2);
+  else if(part.kind==='u-epsilon'){
+    const mouthY=y+h.r*.18, mouthW=h.r*.075, mouthH=h.r*.045;
+    ctx.moveTo(x-mouthW,mouthY-mouthH);
+    ctx.bezierCurveTo(x+mouthW*.55,mouthY-mouthH,x+mouthW*.55,mouthY,x,mouthY);
+    ctx.bezierCurveTo(x+mouthW*.55,mouthY,x+mouthW*.55,mouthY+mouthH,x-mouthW,mouthY+mouthH);
+  }
   else {ctx.moveTo(x-h.r*.06,y+h.r*.16);ctx.quadraticCurveTo(x,y+h.r*.2,x+h.r*.06,y+h.r*.16);}
   ctx.stroke();
 }

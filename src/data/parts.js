@@ -13,10 +13,11 @@ export const PARTS = {
     { id:'eyes-shojo-tear', label:'少女漫画・うるうる', affinity:'free', kind:'shojo-tear' },
   ],
   nose: [
+    { id:'nose-u', label:'U字鼻＋小口', affinity:'free', kind:'u' },
+    { id:'nose-u-epsilon', label:'U字鼻＋ε口', affinity:'free', kind:'u-epsilon' },
     { id:'nose-ware', label:'割れ鼻＋小口', affinity:'naruko', kind:'ware' },
     { id:'nose-dot', label:'点鼻', affinity:'togatta', kind:'dot' },
     { id:'nose-he', label:'への字', affinity:'yajiro', kind:'he' },
-    { id:'nose-u', label:'U字', affinity:'free', kind:'u' },
     { id:'nose-ochobo', label:'おちょぼ口', affinity:'free', kind:'ochobo' },
   ],
   hair: [
