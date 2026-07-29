@@ -6,8 +6,11 @@ export const PARTS = {
     { id:'eyes-maru', label:'丸目', affinity:'free', kind:'maru' },
     { id:'eyes-fushi', label:'伏し目', affinity:'naruko', kind:'fushi' },
     { id:'eyes-smile', label:'笑い目', affinity:'free', kind:'smile' },
-    { id:'eyes-shojo', label:'少女漫画', affinity:'free', kind:'shojo' },
-    { id:'eyes-gekiga', label:'劇画', affinity:'free', kind:'gekiga' },
+    { id:'eyes-hitomi', label:'一重＋瞳', affinity:'free', kind:'hitomi' },
+    { id:'eyes-straight', label:'横一文字', affinity:'free', kind:'straight' },
+    { id:'eyes-shojo', label:'少女漫画・星', affinity:'free', kind:'shojo' },
+    { id:'eyes-shojo-double', label:'少女漫画・ダブル', affinity:'free', kind:'shojo-double' },
+    { id:'eyes-shojo-tear', label:'少女漫画・うるうる', affinity:'free', kind:'shojo-tear' },
   ],
   nose: [
     { id:'nose-ware', label:'割れ鼻＋小口', affinity:'naruko', kind:'ware' },
@@ -16,12 +19,11 @@ export const PARTS = {
     { id:'nose-ochobo', label:'おちょぼ口', affinity:'free', kind:'ochobo' },
   ],
   hair: [
-    { id:'hair-naruko', label:'前髪＋赤飾り', affinity:'naruko', kind:'naruko' },
+    { id:'hair-naruko', label:'前髪と鬢（びん）', affinity:'naruko', kind:'naruko' },
     { id:'hair-togatta', label:'放射状手絡', affinity:'togatta', kind:'togatta' },
     { id:'hair-yajiro', label:'ベレー帽風', affinity:'yajiro', kind:'yajiro' },
     { id:'hair-none', label:'なし', affinity:'free', kind:'none' },
     { id:'hair-butterfly', label:'蝶々', affinity:'free', kind:'butterfly' },
-    { id:'hair-okappa', label:'おかっぱ', affinity:'free', kind:'okappa' },
   ],
   body: [
     { id:'body-kiku', label:'菊', affinity:'naruko', kind:'kiku' },

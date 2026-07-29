@@ -78,30 +78,38 @@ function drawEyes(ctx, part, h) {
   ctx.strokeStyle='#2B2724';ctx.fillStyle='#2B2724';ctx.lineCap='round';ctx.lineWidth=Math.max(1.5,h.r*.035);
   const eye=(x,side)=>{
     ctx.beginPath();
-    if(part.kind==='shojo'){
+    if(part.kind.startsWith('shojo')){
       const rx=h.r*.13,ry=h.r*.18;
       ctx.save();ctx.translate(x,y);ctx.scale(1,1.12);
       ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.stroke();
       ctx.fillStyle='#4b302b';ctx.beginPath();ctx.ellipse(0,ry*.12,rx*.64,ry*.72,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-rx*.2,-ry*.2,rx*.25,0,Math.PI*2);ctx.arc(rx*.28,ry*.24,rx*.12,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();
+      if(part.kind==='shojo-double'){
+        ctx.arc(-rx*.27,-ry*.24,rx*.22,0,Math.PI*2);
+        ctx.arc(rx*.24,-ry*.14,rx*.17,0,Math.PI*2);
+        ctx.arc(-rx*.02,ry*.30,rx*.10,0,Math.PI*2);
+      }else if(part.kind==='shojo-tear'){
+        ctx.ellipse(-rx*.17,-ry*.05,rx*.24,ry*.40,-.15,0,Math.PI*2);
+        ctx.arc(rx*.28,ry*.29,rx*.10,0,Math.PI*2);
+      }else{
+        ctx.arc(-rx*.2,-ry*.2,rx*.25,0,Math.PI*2);
+        ctx.arc(rx*.28,ry*.24,rx*.12,0,Math.PI*2);
+      }
+      ctx.fill();
       ctx.restore();
       ctx.beginPath();ctx.moveTo(x-side*rx*.72,y-ry*.92);ctx.lineTo(x-side*rx*1.12,y-ry*1.12);ctx.stroke();
-      return;
-    }
-    if(part.kind==='gekiga'){
-      ctx.lineWidth=Math.max(2,h.r*.055);
-      ctx.beginPath();ctx.moveTo(x-side*w*.7,y-h.r*.07);ctx.lineTo(x+side*w*.55,y-h.r*.015);ctx.lineTo(x+side*w*.42,y+h.r*.055);ctx.stroke();
-      ctx.fillStyle='#2B2724';ctx.beginPath();ctx.arc(x+side*w*.05,y,h.r*.045,0,Math.PI*2);ctx.fill();
-      ctx.lineWidth=Math.max(1,h.r*.018);
-      for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(x-side*w*.62+i*side*w*.18,y-h.r*(.13+i*.01));ctx.lineTo(x-side*w*.35+i*side*w*.15,y-h.r*(.18+i*.015));ctx.stroke();}
       return;
     }
     if(part.kind==='maru'){ctx.arc(x,y,h.r*.055,0,Math.PI*2);ctx.fill();return;}
     if(part.kind==='smile'){ctx.arc(x,y+h.r*.02,w*.55,Math.PI*1.08,Math.PI*1.92);ctx.stroke();return;}
     if(part.kind==='fushi'){ctx.moveTo(x-w/2,y-h.r*.01);ctx.quadraticCurveTo(x,y+h.r*.08,x+w/2,y-h.r*.01);ctx.stroke();return;}
     if(part.kind==='kirenaga'){ctx.moveTo(x-w*.65,y);ctx.quadraticCurveTo(x,y-h.r*.07,x+w*.7,y-h.r*.02);ctx.stroke();return;}
+    if(part.kind==='straight'){ctx.moveTo(x-w*.58,y);ctx.lineTo(x+w*.58,y);ctx.stroke();return;}
     ctx.moveTo(x-w/2,y);ctx.quadraticCurveTo(x,y-h.r*.08,x+w/2,y);ctx.stroke();
     if(part.kind==='futae'){ctx.beginPath();ctx.moveTo(x-w*.42,y-h.r*.09);ctx.quadraticCurveTo(x,y-h.r*.14,x+w*.42,y-h.r*.09);ctx.stroke();}
+    if(part.kind==='hitomi'){
+      ctx.fillStyle='#2B2724';ctx.beginPath();ctx.arc(x,y-h.r*.005,h.r*.045,0,Math.PI*2);ctx.fill();
+    }
   };
   eye(h.cx-gap, -1); eye(h.cx+gap,1);
 }
@@ -122,20 +130,7 @@ function drawNose(ctx, part, h) {
 function drawHair(ctx, part, h) {
   if(part.kind==='none') return;
   ctx.strokeStyle='#2B2724';ctx.fillStyle='#2B2724';ctx.lineWidth=Math.max(1.5,h.r*.035);ctx.lineCap='round';
-  if(part.kind==='okappa'){
-    // 丸い頭頂、そろった前髪、頬に沿う両脇で伝統的なおかっぱを表す。
-    ctx.beginPath();
-    ctx.arc(h.cx,h.cy-h.r*.02,h.r*.82,Math.PI*1.08,Math.PI*1.92);
-    ctx.lineTo(h.cx+h.r*.72,h.cy+h.r*.34);
-    ctx.quadraticCurveTo(h.cx+h.r*.58,h.cy+h.r*.42,h.cx+h.r*.48,h.cy+h.r*.3);
-    ctx.lineTo(h.cx+h.r*.42,h.cy-h.r*.24);
-    ctx.lineTo(h.cx-h.r*.42,h.cy-h.r*.24);
-    ctx.lineTo(h.cx-h.r*.48,h.cy+h.r*.3);
-    ctx.quadraticCurveTo(h.cx-h.r*.58,h.cy+h.r*.42,h.cx-h.r*.72,h.cy+h.r*.34);
-    ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#EFE3C8';ctx.lineWidth=Math.max(2,h.r*.045);
-    ctx.beginPath();ctx.moveTo(h.cx-h.r*.42,h.cy-h.r*.23);ctx.lineTo(h.cx-h.r*.2,h.cy-h.r*.15);ctx.lineTo(h.cx,h.cy-h.r*.23);ctx.lineTo(h.cx+h.r*.2,h.cy-h.r*.15);ctx.lineTo(h.cx+h.r*.42,h.cy-h.r*.23);ctx.stroke();
-  } else if(part.kind==='yajiro'){
+  if(part.kind==='yajiro'){
     ctx.fillStyle='#C7302B';ctx.beginPath();ctx.ellipse(h.cx,h.cy-h.r*.63,h.r*.72,h.r*.22,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#4E7A4A';ctx.fillRect(h.cx-h.r*.5,h.cy-h.r*.7,h.r,h.r*.05);
   } else if(part.kind==='togatta'){
@@ -143,9 +138,50 @@ function drawHair(ctx, part, h) {
   } else if(part.kind==='butterfly'){
     ctx.fillStyle='#C7302B';ctx.beginPath();ctx.ellipse(h.cx+h.r*.52,h.cy-h.r*.48,h.r*.12,h.r*.08,-.5,0,Math.PI*2);ctx.ellipse(h.cx+h.r*.67,h.cy-h.r*.5,h.r*.12,h.r*.08,.5,0,Math.PI*2);ctx.fill();
   } else {
-    ctx.beginPath();ctx.moveTo(h.cx-h.r*.48,h.cy-h.r*.46);ctx.quadraticCurveTo(h.cx,h.cy-h.r*.12,h.cx+h.r*.48,h.cy-h.r*.46);ctx.stroke();
-    ctx.fillStyle='#C7302B';ctx.beginPath();ctx.arc(h.cx+h.r*.48,h.cy-h.r*.43,h.r*.065,0,Math.PI*2);ctx.fill();
+    // 鳴子こけしらしい、額の前髪とこめかみから下がる「鬢」を一組で描く。
+    const bangOuter=h.r*.60;
+    const templeOffset=h.r*.78;
+    ctx.fillStyle='#2B2724';
+    ctx.beginPath();
+    ctx.moveTo(h.cx-bangOuter,h.cy-h.r*.44);
+    ctx.quadraticCurveTo(h.cx-h.r*.30,h.cy-h.r*.72,h.cx,h.cy-h.r*.62);
+    ctx.quadraticCurveTo(h.cx+h.r*.30,h.cy-h.r*.72,h.cx+bangOuter,h.cy-h.r*.44);
+    ctx.lineTo(h.cx+h.r*.34,h.cy-h.r*.25);
+    ctx.lineTo(h.cx+h.r*.12,h.cy-h.r*.40);
+    ctx.lineTo(h.cx,h.cy-h.r*.24);
+    ctx.lineTo(h.cx-h.r*.12,h.cy-h.r*.41);
+    ctx.lineTo(h.cx-h.r*.35,h.cy-h.r*.24);
+    ctx.closePath();ctx.fill();
+    for(const side of [-1,1]){
+      const x=h.cx+side*templeOffset;
+      ctx.beginPath();
+      ctx.moveTo(x-side*h.r*.10,h.cy-h.r*.30);
+      ctx.quadraticCurveTo(x+side*h.r*.02,h.cy+h.r*.04,x,h.cy+h.r*.40);
+      ctx.lineTo(x-side*h.r*.10,h.cy+h.r*.29);
+      ctx.lineTo(x-side*h.r*.18,h.cy+h.r*.42);
+      ctx.lineTo(x-side*h.r*.22,h.cy-h.r*.24);
+      ctx.closePath();ctx.fill();
+      ctx.fillStyle='#C7302B';
+      ctx.beginPath();ctx.ellipse(x-side*h.r*.02,h.cy-h.r*.39,h.r*.12,h.r*.045,-side*.35,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(x-side*h.r*.01,h.cy-h.r*.50,h.r*.09,h.r*.04,-side*.25,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#2B2724';
+    }
   }
+}
+
+export function drawPartPreview(ctx, category, part, width, height) {
+  ctx.clearRect(0,0,width,height);
+  const h={cx:width/2,cy:height*.48,r:Math.min(width*.48,height*.49)};
+  ctx.save();
+  if(part.kind==='none'){
+    ctx.strokeStyle='rgba(43,39,36,.38)';ctx.lineWidth=2;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(width*.32,height*.72);ctx.lineTo(width*.68,height*.28);ctx.stroke();
+  }
+  else if(category==='eyes') drawEyes(ctx,part,h);
+  else if(category==='nose') drawNose(ctx,part,{...h,cy:height*.18});
+  else if(category==='hair') drawHair(ctx,part,h);
+  else drawBody(ctx,part,width/2,height*.05,height*.72,Math.min(width*.45,height*.42));
+  ctx.restore();
 }
 
 function flower(ctx,x,y,r,petals,color='#C7302B',inner='#4E7A4A'){

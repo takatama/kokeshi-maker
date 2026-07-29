@@ -143,6 +143,20 @@ button{touch-action:manipulation}
   background:rgba(43,39,36,.78)
 }
 .paint-picker .tabs{margin-bottom:7px}
+.part-icon-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+  max-height:126px;overflow-y:auto;padding:1px;scrollbar-width:thin
+}
+.part-icon-grid.eyes{grid-template-columns:repeat(6,minmax(0,1fr))}
+.part-icon{
+  display:grid;place-items:center;min-width:0;height:58px;padding:2px;
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  background:var(--cream);color:var(--sumi);cursor:pointer
+}
+.part-icon canvas{display:block;width:100%;height:52px;object-fit:contain}
+.part-icon:hover,.part-icon:focus-visible{border-color:var(--wax);outline:2px solid var(--wax);outline-offset:1px}
+.part-icon.active{background:var(--wood);border:3px solid var(--beni);box-shadow:inset 0 0 0 1px var(--cream)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .part-select-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px;align-items:stretch}
 .part-step{
   min-height:48px;border:1px solid rgba(255,255,255,.14);border-radius:12px;
