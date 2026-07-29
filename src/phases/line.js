@@ -1,9 +1,7 @@
 import { drawKokeshi, profileRadiusAt } from '../render/kokeshi.js';
 import { ping } from '../audio.js';
 import { drawWorkshop, drawLathe } from '../render/workshop.js';
-import { KOKESHI_GEOMETRY, lathePartLayout, partRange } from '../render/geometry.js';
-
-const HEAD_END=KOKESHI_GEOMETRY.jointAt;
+import { lathePartLayout, partRange, partSliceRange } from '../render/geometry.js';
 
 export default class LinePhase{
   constructor(env){Object.assign(this,env)}
@@ -35,9 +33,8 @@ export default class LinePhase{
   }
   render(ctx){
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight,L=this.layout();
-    const i0=this.part==='head'?0:Math.round((this.game.profile.length-1)*HEAD_END);
-    const i1=this.part==='head'?Math.round((this.game.profile.length-1)*HEAD_END):this.game.profile.length-1;
-    const profile=this.game.profile.slice(i0,i1+1);
+    const {start,end}=partSliceRange(this.game.profile.length,this.part);
+    const profile=this.game.profile.slice(start,end+1);
     ctx.clearRect(0,0,w,h);drawWorkshop(ctx,w,h);
     drawLathe(ctx,L);
     drawKokeshi(ctx,profile,{...L,orientation:'horizontal',bands:this.partBands(this.game.bands),spin:this.spin});

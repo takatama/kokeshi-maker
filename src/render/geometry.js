@@ -10,6 +10,13 @@ export function partRange(part) {
     : { start: KOKESHI_GEOMETRY.jointAt, end: 1 };
 }
 
+export function partSliceRange(length, part) {
+  const joint = Math.round((length - 1) * KOKESHI_GEOMETRY.jointAt);
+  return part === 'head'
+    ? { start: 0, end: joint }
+    : { start: joint, end: length - 1 };
+}
+
 export function verticalKokeshiLayout(width, height, options = {}) {
   const {
     cx = width / 2,

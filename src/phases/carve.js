@@ -2,7 +2,7 @@ import { drawKokeshi, drawTargetOutline, profileRadiusAt } from '../render/kokes
 import { SLICES } from '../data/styles.js';
 import { ping } from '../audio.js';
 import { drawWorkshop, drawLathe } from '../render/workshop.js';
-import { KOKESHI_GEOMETRY, lathePartLayout, verticalKokeshiLayout } from '../render/geometry.js';
+import { KOKESHI_GEOMETRY, lathePartLayout, partSliceRange, verticalKokeshiLayout } from '../render/geometry.js';
 
 const TOLERANCE=.02;
 const HEAD_END=Math.round((SLICES-1)*KOKESHI_GEOMETRY.jointAt);
@@ -42,7 +42,7 @@ export default class CarvePhase {
     this.controls.querySelector('[data-action="next"]').onclick=()=>this.advance();
   }
   range(){
-    return this.mode==='head'?{start:0,end:HEAD_END}:{start:HEAD_END+1,end:SLICES-1};
+    return partSliceRange(SLICES,this.mode);
   }
   advance(){
     this.pointer=null;
