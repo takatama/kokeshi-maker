@@ -1,15 +1,16 @@
 import { drawKokeshi, profileRadiusAt } from '../render/kokeshi.js';
 import { ping } from '../audio.js';
 import { drawWorkshop, drawLathe } from '../render/workshop.js';
+import { KOKESHI_GEOMETRY, lathePartLayout, partRange } from '../render/geometry.js';
 
-const HEAD_END=.26;
+const HEAD_END=KOKESHI_GEOMETRY.jointAt;
 
 export default class LinePhase{
   constructor(env){Object.assign(this,env)}
   enter(game,payload={}){
     this.game=game;this.part=payload?.part||'body';this.spin=0;this.hold=null;this.undoLocked=false;this.selected=game.style.palette[0];this.renderControls();
   }
-  range(){return this.part==='head'?{start:0,end:HEAD_END}:{start:HEAD_END,end:1}}
+  range(){return partRange(this.part)}
   partBands(bands){
     const {start,end}=this.range();
     return bands.filter(b=>b.t>=start&&b.t<=end).map(b=>({...b,t:(b.t-start)/(end-start),width:b.width/(end-start)}));
@@ -17,23 +18,20 @@ export default class LinePhase{
   renderControls(){
     const swatches=this.game.style.palette.map((c,i)=>`<button class="swatch ${c===this.selected?'active':''}" data-color="${c}" style="background:${c}" aria-label="色 ${i+1}"></button>`).join('');
     this.controls.innerHTML=`
-      <div class="instruction">${this.part==='head'?'頭':'胴体'}に色の線を入れます。色を選び、木の縁をタップ。長押しすると太い線になります。</div>
+      <div class="instruction">色を選んで木の縁をタップ。長押しで太くなります。</div>
       <div class="control-row"><div class="palette">${swatches}</div></div>
-      <div class="control-row" style="margin-top:9px"><button class="ghost" data-action="undo" ${(!this.partBands(this.game.bands).length||this.undoLocked)?'disabled':''}>ひとつ戻す</button><button class="secondary" data-action="done">${this.part==='head'?'胴体を削る':'できた'}</button></div>`;
+      <div class="control-row" style="margin-top:9px"><button class="ghost" data-action="undo" ${(!this.partBands(this.game.bands).length||this.undoLocked)?'disabled':''}>ひとつ戻す</button><button class="secondary" data-action="done">${this.part==='body'?'頭を削る':'できた'}</button></div>`;
     this.controls.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{this.selected=b.dataset.color;this.renderControls();ping(420)});
     this.controls.querySelector('[data-action="undo"]').onclick=()=>{
       if(this.undoLocked)return;
       const {start,end}=this.range();
       for(let i=this.game.bands.length-1;i>=0;i--) if(this.game.bands[i].t>=start&&this.game.bands[i].t<=end){this.game.bands.splice(i,1);this.undoLocked=true;ping(210);this.renderControls();break}
     };
-    this.controls.querySelector('[data-action="done"]').onclick=()=>this.part==='head'?this.next('carve',{part:'body'}):this.next('assemble',{part:'assemble'});
+    this.controls.querySelector('[data-action="done"]').onclick=()=>this.part==='body'?this.next('carve',{part:'head'}):this.next('assemble',{part:'assemble'});
   }
   update(dt){this.spin+=dt*90}
   layout(){
-    const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
-    const length=this.part==='head'?Math.min(w*.34,180):Math.min(w*.84,470);
-    const maxRadius=this.part==='head'?Math.min(96,h*.145):Math.min(72,h*.105);
-    return{cx:w/2,cy:h*.44,length,maxRadius,left:w/2-length/2,width:length}
+    return lathePartLayout(this.canvas.clientWidth,this.canvas.clientHeight,this.part);
   }
   render(ctx){
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight,L=this.layout();

@@ -1,6 +1,7 @@
 import { drawKokeshi } from '../render/kokeshi.js';
 import { shareResult, commentFor } from '../render/share.js';
 import { ping } from '../audio.js';
+import { KOKESHI_GEOMETRY, verticalKokeshiLayout } from '../render/geometry.js';
 
 export default class FinishPhase{
   constructor(env){Object.assign(this,env)}
@@ -11,7 +12,8 @@ export default class FinishPhase{
       yajiro:{eyes:'eyes-kirenaga',nose:'nose-he',hair:'hair-yajiro',body:'body-kaede'},
     };
     ctx.clearRect(0,0,84,132);
-    drawKokeshi(ctx,profile,{cx:42,cy:66,length:120,maxRadius:22,orientation:'vertical',bands:style.bands,parts:sampleParts[style.id],glossProgress:1,jointAt:.26});
+    const layout=verticalKokeshiLayout(84,132,{cy:66,maxLength:120,widthRatio:.26,heightRatio:.91});
+    drawKokeshi(ctx,profile,{...layout,orientation:'vertical',bands:style.bands,parts:sampleParts[style.id],glossProgress:1,jointAt:KOKESHI_GEOMETRY.jointAt});
   }
   enter(game){this.game=game;this.elapsed=0;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.shown=false;this.controls.innerHTML='';}
   update(dt){
@@ -22,7 +24,7 @@ export default class FinishPhase{
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
     ctx.clearRect(0,0,w,h);ctx.fillStyle='#5C4733';ctx.fillRect(0,0,w,h);
     const p=this.reduced?1:Math.max(0,Math.min(1,this.elapsed/1));
-    drawKokeshi(ctx,this.game.profile,{cx:w/2,cy:h*.42,length:Math.min(h*.64,430),maxRadius:Math.min(w*.155,78),orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:p,jointAt:.26});
+    drawKokeshi(ctx,this.game.profile,{...verticalKokeshiLayout(w,h),orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:p,jointAt:KOKESHI_GEOMETRY.jointAt});
     if(!this.reduced && this.elapsed<1.05){
       const y=-80+p*(h+160);ctx.save();ctx.translate(w/2,y);ctx.rotate(-.1);
       ctx.fillStyle='rgba(246,235,210,.92)';ctx.fillRect(-w*.42,-36,w*.84,72);
@@ -46,7 +48,8 @@ export default class FinishPhase{
     const preview=this.screen.querySelector('.result-preview');
     const pc=preview.getContext('2d');
     pc.clearRect(0,0,preview.width,preview.height);
-    drawKokeshi(pc,this.game.profile,{cx:180,cy:135,length:260,maxRadius:43,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:1,jointAt:.26});
+    const layout=verticalKokeshiLayout(preview.width,preview.height,{cx:180,cy:135,maxLength:266,widthRatio:.14,heightRatio:.985});
+    drawKokeshi(pc,this.game.profile,{...layout,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,glossProgress:1,jointAt:KOKESHI_GEOMETRY.jointAt});
     this.screen.querySelector('[data-action="again"]').onclick=()=>this.next('styleSelect');
     this.screen.querySelector('[data-action="share"]').onclick=async()=>{
       try{const mode=await shareResult(this.game);this.toast(mode==='shared'?'共有シートを開きました':'PNGを保存しました');}

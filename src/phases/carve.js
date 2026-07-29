@@ -2,15 +2,16 @@ import { drawKokeshi, drawTargetOutline, profileRadiusAt } from '../render/kokes
 import { SLICES } from '../data/styles.js';
 import { ping } from '../audio.js';
 import { drawWorkshop, drawLathe } from '../render/workshop.js';
+import { KOKESHI_GEOMETRY, lathePartLayout, verticalKokeshiLayout } from '../render/geometry.js';
 
 const TOLERANCE=.02;
-const HEAD_END=Math.round((SLICES-1)*.26);
+const HEAD_END=Math.round((SLICES-1)*KOKESHI_GEOMETRY.jointAt);
 
 export default class CarvePhase {
   constructor(env){Object.assign(this,env)}
   enter(game,payload={}){
     this.game=game;this.pointer=null;this.spin=0;this.mode=payload?.part||'assemble';this.assembleTime=0;
-    if(this.mode==='head'||!this.game.profile){
+    if(!this.game.profile){
       this.game.profile=new Float32Array(SLICES).fill(1);
       this.game.overcut=new Uint8Array(SLICES);
     }
@@ -23,7 +24,7 @@ export default class CarvePhase {
       return;
     }
     const part=this.mode==='head'?'頭':'胴体';
-    this.controls.innerHTML=`<div class="instruction">${part}を削ります。緑の輪郭を目安に、白木を左右になぞってください。</div>
+    this.controls.innerHTML=`<div class="instruction">緑の輪郭を目安に、${part}を削ります。</div>
       <div class="blade-picker" aria-label="刃の広さ">
         <button class="${this.game.settings.chiselRadius===6?'active':''}" data-blade="6">細い刃</button>
         <button class="${this.game.settings.chiselRadius===12?'active':''}" data-blade="12">広い刃</button>
@@ -89,10 +90,7 @@ export default class CarvePhase {
     }
   }
   layout(){
-    const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
-    const width=this.mode==='head'?Math.min(w*.34,180):Math.min(w*.84,470);
-    const maxRadius=this.mode==='head'?Math.min(96,h*.145):Math.min(72,h*.105);
-    return {cx:w/2,cy:h*.44,length:width,maxRadius,left:w/2-width/2,width};
+    return lathePartLayout(this.canvas.clientWidth,this.canvas.clientHeight,this.mode);
   }
   render(ctx){
     const L=this.layout();
@@ -101,10 +99,9 @@ export default class CarvePhase {
     if(this.mode==='assemble'){
       const p=Math.min(1,this.assembleTime/.75);
       const eased=1-Math.pow(1-p,3);
-      const length=Math.min(this.canvas.clientHeight*.64,430);
-      const maxRadius=Math.min(this.canvas.clientWidth*.155,78);
-      const cy=this.canvas.clientHeight*.43;
-      const jointT=.26,headLength=length*jointT,bodyLength=length*(1-jointT);
+      const assembled=verticalKokeshiLayout(this.canvas.clientWidth,this.canvas.clientHeight,{cy:this.canvas.clientHeight*.43});
+      const {length,maxRadius,cy}=assembled;
+      const jointT=KOKESHI_GEOMETRY.jointAt,headLength=length*jointT,bodyLength=length*(1-jointT);
       const jointY=cy-length/2+headLength;
       const gap=(1-eased)*Math.min(120,this.canvas.clientHeight*.16);
       if(p<.98){
