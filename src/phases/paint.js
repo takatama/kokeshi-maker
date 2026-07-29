@@ -1,6 +1,7 @@
 import { drawKokeshi, drawPartPreview } from '../render/kokeshi.js';
 import { PARTS, TAB_LABELS, getPart } from '../data/parts.js';
 import { ping } from '../audio.js';
+import { KOKESHI_GEOMETRY, verticalKokeshiLayout } from '../render/geometry.js';
 
 export default class PaintPhase{
   constructor(env){Object.assign(this,env)}
@@ -35,8 +36,8 @@ export default class PaintPhase{
   render(ctx){
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
     ctx.clearRect(0,0,w,h);ctx.fillStyle='#5C4733';ctx.fillRect(0,0,w,h);
-    const length=Math.min(h*.64,430),maxRadius=Math.min(w*.155,78),cx=w/2,cy=h*.42;
-    drawKokeshi(ctx,this.game.profile,{cx,cy,length,maxRadius,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,jointAt:.26});
+    const layout=verticalKokeshiLayout(w,h);
+    drawKokeshi(ctx,this.game.profile,{...layout,orientation:'vertical',bands:this.game.bands,parts:this.game.parts,jointAt:KOKESHI_GEOMETRY.jointAt});
   }
   handlePointer(){}
   exit(){

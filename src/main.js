@@ -58,9 +58,8 @@ function go(name,payload){
 
 function showTitle(){
   screen.innerHTML=`<div class="panel">
-    <div class="hero-mark">木</div>
     <h1>こけしメーカー</h1>
-    <p>頭と胴体を削り、色の線と顔を入れ、最後に蝋で艶を出します。自分のペースで作れます。</p>
+    <p>削って、描いて、あなただけのこけしを。</p>
     <button class="primary" id="startBtn">こけしを作る</button>
   </div>`;
   document.querySelector('#startBtn').onclick=()=>{ping(420);go('styleSelect')};
@@ -70,14 +69,14 @@ function showStyleSelect(){
     <canvas class="style-preview" width="84" height="132" aria-hidden="true"></canvas>
     <span class="style-copy"><strong>${s.name}</strong><small>${s.origin}</small><span>${s.hint}</span></span>
   </button>`).join('');
-  screen.innerHTML=`<div class="panel"><h2>どの系統を作る？</h2><p>輪郭と色の線の特徴が変わります。混ぜて「創作こけし」にしてもOK。</p><div class="style-list">${cards}</div></div>`;
+  screen.innerHTML=`<div class="panel"><h2>どの系統を作る？</h2><div class="style-list">${cards}</div></div>`;
   screen.querySelectorAll('[data-style]').forEach(card=>{
     const style=getStyle(card.dataset.style);
     const preview=card.querySelector('.style-preview');
     const previewCtx=preview.getContext('2d');
     phases.finish.drawPreview(previewCtx,expandProfile(style.profile),style);
   });
-  screen.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{resetRun(b.dataset.style);ping(390);go('carve',{part:'head'})});
+  screen.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{resetRun(b.dataset.style);ping(390);go('carve',{part:'body'})});
 }
 
 function pointerEvent(e){

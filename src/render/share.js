@@ -1,4 +1,5 @@
 import { drawKokeshi } from './kokeshi.js';
+import { KOKESHI_GEOMETRY, verticalKokeshiLayout } from './geometry.js';
 
 export function buildShareCanvas(game){
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const ctx=c.getContext('2d');
@@ -10,7 +11,8 @@ export function buildShareCanvas(game){
   ctx.font='64px "Zen Antique", serif';ctx.fillText(game.creative?'創作こけし':game.style.name,540,165);
   ctx.font='700 30px "Zen Kaku Gothic New", sans-serif';ctx.fillText(game.style.origin,540,215);
 
-  drawKokeshi(ctx,game.profile,{cx:540,cy:580,length:700,maxRadius:122,orientation:'vertical',bands:game.bands,parts:game.parts,glossProgress:1,jointAt:.26});
+  const layout=verticalKokeshiLayout(c.width,c.height,{cx:540,cy:580,maxLength:700,widthRatio:.115,heightRatio:.52});
+  drawKokeshi(ctx,game.profile,{...layout,orientation:'vertical',bands:game.bands,parts:game.parts,glossProgress:1,jointAt:KOKESHI_GEOMETRY.jointAt});
 
   const score=(game.scores.shape+game.scores.line+game.scores.style)/3;
   const stars=Math.max(1,Math.round(score*5));
