@@ -48,9 +48,9 @@ export const STYLES = [
     ],
     palette: ['#2B2724', '#C7302B', '#4E7A4A', '#C9A227'],
     bands: [
-      { t: 0.05, width: 0.016, color: '#C7302B' },
-      { t: 0.09, width: 0.012, color: '#4E7A4A' },
-      { t: 0.13, width: 0.010, color: '#C9A227' },
+      { t: 0.025, width: 0.016, color: '#C7302B' },
+      { t: 0.055, width: 0.012, color: '#4E7A4A' },
+      { t: 0.085, width: 0.010, color: '#C9A227' },
       { t: 0.40, width: 0.012, color: '#C7302B' },
       { t: 0.90, width: 0.012, color: '#4E7A4A' },
     ],
