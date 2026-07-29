@@ -126,10 +126,10 @@ function drawNose(ctx, part, h) {
   ctx.beginPath();
   if(part.kind==='ochobo') ctx.arc(x,y+h.r*.18,h.r*.05,0,Math.PI*2);
   else if(part.kind==='u-epsilon'){
-    const mouthY=y+h.r*.18, mouthW=h.r*.075, mouthH=h.r*.045;
-    ctx.moveTo(x+mouthW,mouthY-mouthH);
-    ctx.bezierCurveTo(x-mouthW*.65,mouthY-mouthH*1.15,x-mouthW,mouthY-mouthH*.35,x+mouthW*.18,mouthY);
-    ctx.bezierCurveTo(x-mouthW,mouthY+mouthH*.35,x-mouthW*.65,mouthY+mouthH*1.15,x+mouthW,mouthY+mouthH);
+    const mouthX=x-h.r*.075, mouthY=y+h.r*.18, mouthW=h.r*.075, mouthH=h.r*.045;
+    ctx.moveTo(mouthX+mouthW,mouthY-mouthH);
+    ctx.bezierCurveTo(mouthX-mouthW*.65,mouthY-mouthH*1.15,mouthX-mouthW,mouthY-mouthH*.35,mouthX+mouthW*.18,mouthY);
+    ctx.bezierCurveTo(mouthX-mouthW,mouthY+mouthH*.35,mouthX-mouthW*.65,mouthY+mouthH*1.15,mouthX+mouthW,mouthY+mouthH);
   }
   else {ctx.moveTo(x-h.r*.06,y+h.r*.16);ctx.quadraticCurveTo(x,y+h.r*.2,x+h.r*.06,y+h.r*.16);}
   ctx.stroke();
