@@ -1,4 +1,6 @@
-export const SLICES = 160;
+import { CARVE } from './carve.js';
+
+export const SLICES = CARVE.SLICES;
 
 export const STYLES = [
   {
@@ -84,7 +86,7 @@ export function expandProfile(points, count = SLICES) {
     const d = points[Math.min(points.length - 1, seg + 2)];
     const span = Math.max(1e-6, c[0] - b[0]);
     const u = Math.max(0, Math.min(1, (t - b[0]) / span));
-    out[i] = Math.max(0, Math.min(1.05, catmull(a[1], b[1], c[1], d[1], u)));
+    out[i] = Math.max(0, Math.min(1.05, catmull(a[1], b[1], c[1], d[1], u))) * CARVE.R0;
   }
   return out;
 }

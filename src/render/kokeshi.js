@@ -1,24 +1,25 @@
 import { getPart } from '../data/parts.js';
+import { CARVE } from '../data/carve.js';
 
 function makeOutline(profile, cx, cy, length, maxRadius, orientation='vertical') {
   const path = new Path2D();
   const n = profile.length;
   if (orientation === 'vertical') {
     for (let i=0;i<n;i++) {
-      const t=i/(n-1), y=cy-length/2+t*length, r=profile[i]*maxRadius;
+      const t=i/(n-1), y=cy-length/2+t*length, r=profile[i]/CARVE.R0*maxRadius;
       if (i===0) path.moveTo(cx-r,y); else path.lineTo(cx-r,y);
     }
     for (let i=n-1;i>=0;i--) {
-      const t=i/(n-1), y=cy-length/2+t*length, r=profile[i]*maxRadius;
+      const t=i/(n-1), y=cy-length/2+t*length, r=profile[i]/CARVE.R0*maxRadius;
       path.lineTo(cx+r,y);
     }
   } else {
     for (let i=0;i<n;i++) {
-      const t=i/(n-1), x=cx-length/2+t*length, r=profile[i]*maxRadius;
+      const t=i/(n-1), x=cx-length/2+t*length, r=profile[i]/CARVE.R0*maxRadius;
       if (i===0) path.moveTo(x,cy-r); else path.lineTo(x,cy-r);
     }
     for (let i=n-1;i>=0;i--) {
-      const t=i/(n-1), x=cx-length/2+t*length, r=profile[i]*maxRadius;
+      const t=i/(n-1), x=cx-length/2+t*length, r=profile[i]/CARVE.R0*maxRadius;
       path.lineTo(x,cy+r);
     }
   }
@@ -69,7 +70,7 @@ function headGeometry(profile, cx, cy, length, maxRadius) {
   return {
     cx,
     cy: cy-length/2+faceCenterT*length,
-    r: Math.max(10,maxR*maxRadius),
+    r: Math.max(10,maxR/CARVE.R0*maxRadius),
   };
 }
 
@@ -339,5 +340,5 @@ export function drawTargetOutline(ctx, profile, opts={}) {
 
 export function profileRadiusAt(profile, t, maxRadius) {
   const i=Math.max(0,Math.min(profile.length-1,Math.round(t*(profile.length-1))));
-  return profile[i]*maxRadius;
+  return profile[i]/CARVE.R0*maxRadius;
 }

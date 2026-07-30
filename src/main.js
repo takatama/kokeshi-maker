@@ -17,10 +17,10 @@ const soundToggle=document.querySelector('#soundToggle');
 
 const game={
   styleId:'naruko',style:getStyle('naruko'),
-  targetProfile:null,profile:null,overcut:null,bands:[],
+  targetProfile:null,profile:null,bands:[],
   parts:{eyes:null,nose:null,hair:null,body:null},
   scores:{shape:0,line:0,style:0},creative:false,
-  settings:{haptics:true,sound:false,chiselRadius:6},
+  settings:{haptics:true,sound:false},
 };
 
 let current=null,currentName='title',last=performance.now();
@@ -42,7 +42,7 @@ const phases={
 
 function resetRun(styleId){
   game.styleId=styleId;game.style=getStyle(styleId);game.targetProfile=expandProfile(game.style.profile);
-  game.profile=null;game.overcut=null;game.bands=[];game.parts={
+  game.profile=null;game.bands=[];game.parts={
     eyes:getStyleDefaultPart('eyes',styleId).id,
     nose:getStyleDefaultPart('nose',styleId).id,
     hair:getStyleDefaultPart('hair',styleId).id,
