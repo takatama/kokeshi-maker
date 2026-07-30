@@ -1,6 +1,7 @@
 import { STYLES, getStyle, expandProfile } from './data/styles.js';
 import { PARTS, getStyleDefaultPart } from './data/parts.js';
 import CarvePhase from './phases/carve.js';
+import PolishPhase from './phases/polish.js';
 import LinePhase from './phases/line.js';
 import PaintPhase from './phases/paint.js';
 import FinishPhase from './phases/finish.js';
@@ -34,6 +35,7 @@ new ResizeObserver(resize).observe(canvas);resize();
 const env={canvas,controls,screen,next:go,toast:showToast};
 const phases={
   carve:new CarvePhase(env),
+  polish:new PolishPhase(env),
   line:new LinePhase(env),
   assemble:new CarvePhase(env),
   paint:new PaintPhase(env),
@@ -54,7 +56,7 @@ function resetRun(styleId){
 function go(name,payload){
   current?.exit?.();
   current=null;currentName=name;screen.innerHTML='';controls.innerHTML='';
-  const labels={title:'こけしメーカー',styleSelect:'系統を選ぶ',carve:'削り出し',line:'色の線',assemble:'組み付け',paint:'絵付け',finish:'仕上げ'};
+  const labels={title:'こけしメーカー',styleSelect:'系統を選ぶ',carve:'削り出し',polish:'磨き',line:'色の線',assemble:'組み付け',paint:'絵付け',finish:'仕上げ'};
   phaseLabel.textContent=labels[name]||'こけしメーカー';
 
   if(name==='title') return showTitle();

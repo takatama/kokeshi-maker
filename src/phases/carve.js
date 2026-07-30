@@ -27,7 +27,7 @@ export default class CarvePhase {
     this.controls.innerHTML=`<div class="instruction">緑の輪郭を目安に、${part}を削ります。</div>
       <div class="control-row carve-actions">
         <button class="ghost" data-action="retry">${part}をやり直す</button>
-        <button class="secondary" data-action="next">色の線へ</button>
+        <button class="secondary" data-action="next">磨きへ</button>
       </div>`;
     this.controls.querySelector('[data-action="retry"]').onclick=()=>this.resetCarving();
     this.controls.querySelector('[data-action="next"]').onclick=()=>this.advance();
@@ -38,7 +38,7 @@ export default class CarvePhase {
   advance(){
     this.pointer=null;
     ping(410,.06,.02);
-    this.next('line',{part:this.mode});
+    this.next('polish',{part:this.mode});
   }
   update(dt){
     this.spin+=dt*85;
@@ -65,7 +65,7 @@ export default class CarvePhase {
     const x=(start+t*(end-start))*DX_UNIT;
     const target=Math.max(0,Math.min(CARVE.R0,Math.abs(this.pointer.y-this.layout().cy)/this.layout().maxRadius*CARVE.R0));
     const depth=target<this.pointer.depth?Math.max(target,this.pointer.depth-CARVE.MAX_PLUNGE*dt):target;
-    sweepBlade(this.game.profile,this.pointer.bladeX,this.pointer.depth,x,depth,start,end);
+    sweepBlade(this.game.profile,this.pointer.snapshot,this.pointer.bladeX,this.pointer.depth,x,depth,start,end);
     this.pointer.bladeX=x;this.pointer.depth=depth;
     this.spawn(this.pointer.x,this.layout().cy);
   }
@@ -135,13 +135,11 @@ export default class CarvePhase {
       ctx.restore();
     }
 
-    this.drawHighlight(ctx,L,start,end);
-
     for(const p of this.particles) if(p.life>0){
       ctx.save();ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillStyle='#E9D7B3';
       ctx.fillRect(p.x,p.y,4,2);ctx.restore();
     }
-    const nextLabel='納得できたら「色の線へ」';
+    const nextLabel='形ができたら「磨きへ」';
     label(ctx,nextLabel,this.canvas.clientWidth/2,this.canvas.clientHeight*.76);
   }
   handlePointer(e){
@@ -150,7 +148,7 @@ export default class CarvePhase {
       const L=this.layout(),{start,end}=this.range();
       const t=Math.max(0,Math.min(1,(e.x-L.left)/L.width));
       const c=Math.round(start+t*(end-start));
-      this.pointer={down:true,x:e.x,y:e.y,side:e.y<L.cy?-1:1,bladeX:c*DX_UNIT,depth:this.game.profile[c]}; ping(260,.035,.015);
+      this.pointer={down:true,x:e.x,y:e.y,side:e.y<L.cy?-1:1,bladeX:c*DX_UNIT,depth:this.game.profile[c],snapshot:this.game.profile.slice()}; ping(260,.035,.015);
       if(this.game.settings.haptics && navigator.vibrate) navigator.vibrate(8);
     } else if(e.type==='pointermove' && this.pointer){
       this.pointer.x=e.x;this.pointer.y=e.y;this.pointer.side=e.y<this.layout().cy?-1:1;
@@ -162,21 +160,6 @@ export default class CarvePhase {
     const meanErr=err/SLICES;
     this.game.scores.shape=Math.max(0,Math.min(1,1-meanErr/(.15*CARVE.R0)));
     return {shape:this.game.scores.shape};
-  }
-
-  drawHighlight(ctx,L,start,end){
-    ctx.save();ctx.lineWidth=3;ctx.lineCap='round';
-    for(let i=start+1;i<end;i++){
-      const slope=(this.game.profile[i+1]-this.game.profile[i-1])/(2*DX_UNIT);
-      const intensity=1/(1+Math.abs(slope)*CARVE.HIGHLIGHT_K);
-      if(intensity<.12) continue;
-      const x0=L.left+(i-1-start)/(end-start)*L.width,x1=L.left+(i-start)/(end-start)*L.width;
-      const y0=L.cy-this.game.profile[i-1]/CARVE.R0*L.maxRadius*.48;
-      const y1=L.cy-this.game.profile[i]/CARVE.R0*L.maxRadius*.48;
-      ctx.strokeStyle=`rgba(255,255,245,${.12+.72*intensity})`;
-      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
-    }
-    ctx.restore();
   }
 }
 
