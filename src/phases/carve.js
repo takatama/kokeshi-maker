@@ -31,6 +31,7 @@ export default class CarvePhase {
         <span>削る強さ 20%</span>
       </div>
       <div class="control-row carve-actions">
+        ${this.mode==='head'?'<button class="ghost" data-action="back">胴体の線に戻る</button>':''}
         <button class="ghost" data-action="retry">${part}をやり直す</button>
         <button class="secondary" data-action="next">色の線へ</button>
       </div>`;
@@ -39,6 +40,8 @@ export default class CarvePhase {
       this.renderControls();
     });
     this.controls.querySelector('[data-action="retry"]').onclick=()=>this.resetCarving();
+    const back=this.controls.querySelector('[data-action="back"]');
+    if(back) back.onclick=()=>this.next('line',{part:'body'});
     this.controls.querySelector('[data-action="next"]').onclick=()=>this.advance();
   }
   range(){

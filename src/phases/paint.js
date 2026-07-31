@@ -22,13 +22,14 @@ export default class PaintPhase{
         <div class="tabs" role="group" aria-label="絵付けする項目">${tabs}</div>
         <div class="part-icon-grid ${this.tab}" role="group" aria-label="${TAB_LABELS[this.tab]}の種類">${options}</div>
       </div>
-      <div class="control-row" style="margin-top:8px"><button class="secondary" data-action="finish">仕上げる</button></div>`;
+      <div class="control-row" style="margin-top:8px"><button class="ghost" data-action="back">色の線に戻る</button><button class="secondary" data-action="finish">仕上げる</button></div>`;
     this.controls.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tab;this.renderControls();});
     this.controls.querySelectorAll('[data-part]').forEach((button,index)=>{
       const canvas=button.querySelector('canvas');
       drawPartPreview(canvas.getContext('2d'),this.tab,choices[index],canvas.width,canvas.height);
       button.onclick=()=>this.selectPart(button.dataset.part);
     });
+    this.controls.querySelector('[data-action="back"]').onclick=()=>this.next('line',{part:'head'});
     this.controls.querySelector('[data-action="finish"]').onclick=()=>this.next('finish');
   }
   selectPart(id){this.game.parts[this.tab]=id;ping(440,.04,.018);this.renderControls();}
