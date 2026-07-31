@@ -9,9 +9,14 @@ export default class LinePhase{
     this.game=game;this.part=payload?.part||'body';this.spin=0;this.hold=null;this.selected=game.style.palette[0];this.renderControls();
   }
   range(){return partRange(this.part)}
+  bandBelongsToPart(band){
+    if(band.part) return band.part===this.part;
+    const {start,end}=this.range();
+    return this.part==='head'?band.t>=start&&band.t<end:band.t>=start&&band.t<=end;
+  }
   partBands(bands){
     const {start,end}=this.range();
-    return bands.filter(b=>b.t>=start&&b.t<=end).map(b=>({...b,t:(b.t-start)/(end-start),width:b.width/(end-start)}));
+    return bands.filter(b=>this.bandBelongsToPart(b)).map(b=>({...b,t:(b.t-start)/(end-start),width:b.width/(end-start)}));
   }
   renderControls(){
     const swatches=this.game.style.palette.map((c,i)=>`<button class="swatch ${c===this.selected?'active':''}" data-color="${c}" style="background:${c}" aria-label="色 ${i+1}"></button>`).join('');
@@ -25,8 +30,7 @@ export default class LinePhase{
       </div>`;
     this.controls.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{this.selected=b.dataset.color;this.renderControls();ping(420)});
     this.controls.querySelector('[data-action="undo"]').onclick=()=>{
-      const {start,end}=this.range();
-      for(let i=this.game.bands.length-1;i>=0;i--) if(this.game.bands[i].t>=start&&this.game.bands[i].t<=end){this.game.bands.splice(i,1);ping(210);this.renderControls();break}
+      for(let i=this.game.bands.length-1;i>=0;i--) if(this.bandBelongsToPart(this.game.bands[i])){this.game.bands.splice(i,1);ping(210);this.renderControls();break}
     };
     this.controls.querySelector('[data-action="back"]').onclick=()=>this.next('carve',{part:this.part});
     this.controls.querySelector('[data-action="done"]').onclick=()=>this.part==='body'?this.next('carve',{part:'head'}):this.next('assemble',{part:'assemble'});
@@ -65,7 +69,7 @@ export default class LinePhase{
       const localT=Math.max(0,Math.min(1,(this.hold.x-L.left)/L.width));
       const {start,end}=this.range(),t=start+localT*(end-start);
       const width=(.008+(hold/.6)*.022)*(end-start);
-      this.game.bands.push({t,width,color:this.selected});ping(330,.05,.02);this.hold=null;this.renderControls();
+      this.game.bands.push({t,width,color:this.selected,part:this.part});ping(330,.05,.02);this.hold=null;this.renderControls();
     }
   }
   exit(){
